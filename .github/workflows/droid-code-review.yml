@@ -1,0 +1,31 @@
+name: Droid Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  code-review:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Run Droid Code Review
+        run: |
+          echo "🤖 Droid Code Review triggered"
+          echo "Analyzing changes in this PR..."
+          echo "This is where Droid would run automated code review"
+          echo "In production, this would call Factory's Droid API"
+      
+      - name: Post review comment
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '🤖 **Droid Code Review**\n\n✅ Automated review complete!\n\nThis is a demo hook. In production, Droid would:\n- Check code quality and standards\n- Run tests and builds\n- Verify business logic\n- Post specific feedback on code changes'
+            })
