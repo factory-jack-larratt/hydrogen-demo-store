@@ -56,3 +56,9 @@ npm run dev
 1. Edit `Callback URI(s)` to include `https://<your-ngrok-domain>.app/account/authorize`
 1. Edit `Javascript origin(s)` to include your public domain `https://<your-ngrok-domain>.app` or keep it blank
 1. Edit `Logout URI` to include your public domain `https://<your-ngrok-domain>.app` or keep it blank
+
+---
+
+## Factory Droid Demo
+
+This fork demonstrates Factory Droid's automated code review capabilities.
